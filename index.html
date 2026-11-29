@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ek Baar Bolo</title>
+<meta name="description" content="Say a home visit once in Hindi — every anganwadi register fills, and health risks are flagged at the doorstep.">
+<meta name="theme-color" content="#0e5a4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f4ec; --card: #fffdf8; --ink: #1c2321; --soft: #5f6b66; --faint: #8b948f; --line: #ebe4d6;
+    --brand: #0e5a4f; --brand-2: #14806f; --brand-tint: #e3f1ec;
+    --saffron: #ef9a2d; --saffron-tint: #fdf0dc;
+    --red: #c2362b; --red-tint: #fdeae7; --yel: #a06100; --yel-tint: #fff3d6; --ok: #19794b; --ok-tint: #e2f4e9;
+    --plum: #7a4fa0; --plum-tint: #f1e9f8;
+    --r: 20px; --shadow: 0 1px 2px rgb(28 35 33 / .04), 0 6px 20px rgb(28 35 33 / .06);
+    --head: "Baloo 2", system-ui, sans-serif; --body: "Hind", system-ui, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 16px 56px; }
+  h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.2; }
+  .en { color: var(--faint); font-size: .8em; font-weight: 400; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; border-radius: 12px; }
+  .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px; margin-top: 14px; }
+  .label { font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+
+  /* header */
+  header { display: flex; align-items: center; gap: 12px; padding: 4px 2px 6px; }
+  .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; flex: none; }
+  header h1 { font-size: 26px; font-weight: 800; color: var(--brand); }
+  header p { margin: 0; font-size: 14px; color: var(--soft); line-height: 1.3; }
+  .who { margin-left: auto; text-align: right; font-size: 13px; color: var(--soft); line-height: 1.3; }
+  .who b { display: block; color: var(--ink); font-size: 15px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stat { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; }
+  .stat b { display: block; font: 800 30px/1 var(--head); }
+  .stat span { font-size: 13px; color: var(--soft); line-height: 1.25; display: block; margin-top: 4px; }
+  .stat.risk b { color: var(--red); } .stat.fill b { color: var(--ok); }
+
+  /* speak */
+  .speak { text-align: center; background: linear-gradient(180deg, var(--brand-tint), var(--card) 70%); }
+  #mic { position: relative; width: 120px; height: 120px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; margin: 8px auto 12px;
+         box-shadow: 0 10px 30px rgb(14 90 79 / .35), inset 0 -4px 0 rgb(0 0 0 / .15); transition: transform .15s; }
+  #mic:active { transform: scale(.96); }
+  #mic svg { width: 44px; height: 44px; }
+  #mic::before, #mic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--brand-2); opacity: 0; }
+  #mic.on { background: var(--red); box-shadow: 0 10px 30px rgb(194 54 43 / .35); }
+  #mic.on::before, #mic.on::after { border-color: var(--red); animation: ring 1.6s ease-out infinite; }
+  #mic.on::after { animation-delay: .8s; }
+  @keyframes ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.6); opacity: 0; } }
+  #micLabel { font: 700 24px/1.2 var(--head); }
+  .hint { color: var(--soft); font-size: 15px; margin-top: 2px; }
+
+  .chat { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; text-align: left; }
+  .bubble { max-width: 88%; padding: 10px 14px; border-radius: 18px; font-size: 17px; line-height: 1.45; }
+  .bubble:empty { display: none; }
+  .bubble small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-bottom: 2px; }
+  #heard { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 6px; }
+  #bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  #bot .en { display: block; margin-top: 4px; font-size: 14px; }
+
+  form { display: flex; gap: 8px; margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 5px 5px 5px 16px; }
+  input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 0; background: none; outline: none; }
+  form button { width: 44px; height: 44px; border-radius: 50%; background: var(--saffron); color: #fff; display: grid; place-items: center; flex: none; }
+  .samples { margin-top: 14px; text-align: left; }
+  .samples .label { margin-bottom: 8px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .chips button { flex: none; max-width: 260px; text-align: left; font-size: 14px; line-height: 1.35; padding: 8px 12px; border-radius: 14px; background: var(--saffron-tint); color: #6b3f00; }
+
+  /* draft slip */
+  #draft:empty { display: none; }
+  #draft { border-top: 6px solid var(--saffron); }
+  .person { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 700 20px var(--head); flex: none; }
+  .avatar.pregnant { background: var(--saffron-tint); color: #8a4b00; } .avatar.lactating { background: var(--plum-tint); color: var(--plum); } .avatar.child { background: var(--brand-tint); color: var(--brand); }
+  .person h2 { font-size: 22px; } .person p { margin: 0; color: var(--soft); font-size: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .tile { background: var(--bg); border-radius: 14px; padding: 10px 12px; border: 2px solid transparent; }
+  .tile span { font-size: 14px; color: var(--soft); display: flex; align-items: center; gap: 6px; }
+  .tile b { display: block; font: 700 24px/1.2 var(--head); margin-top: 2px; }
+  .tile.missing { border: 2px dashed var(--yel); background: var(--yel-tint); } .tile.missing b { color: var(--yel); }
+  .tile.doubt { border-color: var(--red); background: var(--red-tint); } .tile.doubt b { color: var(--red); }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .btn { flex: 1; min-height: 52px; border-radius: 14px; font: 700 18px var(--head); padding: 8px 16px; }
+  .btn.yes { background: var(--ok); color: #fff; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15); }
+  .btn.ghost { flex: 0 0 auto; background: var(--bg); color: var(--soft); }
+  .choice { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px; border-radius: 14px; background: var(--bg); margin-top: 8px; }
+  .choice b { font: 700 19px var(--head); display: block; }
+
+  /* alerts */
+  .alerts { display: grid; gap: 10px; }
+  .alert { border-radius: 16px; padding: 14px 16px; border-left: 6px solid; display: grid; gap: 10px; }
+  .alert.red { background: var(--red-tint); border-color: var(--red); } .alert.yellow { background: var(--yel-tint); border-color: var(--yel); }
+  .alert p { margin: 0; font-weight: 600; font-size: 17px; }
+  .alert.red p { color: #8e1f17; } .alert.yellow p { color: #6e4300; }
+  .alert .en { display: block; font-weight: 400; color: var(--soft); font-size: 14px; margin-top: 2px; }
+  .alert a { justify-self: start; text-decoration: none; font: 700 14px var(--head); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 99px; display: inline-flex; gap: 6px; align-items: center; }
+  .calm { display: flex; align-items: center; gap: 10px; color: var(--ok); background: var(--ok-tint); padding: 12px 14px; border-radius: 14px; font-weight: 600; }
+
+  /* registers */
+  .reghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .reghead .label { margin: 0; }
+  .badge { background: var(--ok-tint); color: var(--ok); font: 700 14px var(--head); border-radius: 99px; padding: 4px 12px; animation: pop .4s; }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: var(--bg); padding: 4px; border-radius: 14px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 1 0 auto; white-space: nowrap; padding: 8px 12px; border-radius: 10px; font: 600 15px var(--head); color: var(--soft); }
+  .tabs button[aria-selected=true] { background: #fff; color: var(--brand); box-shadow: var(--shadow); }
+  .tabs .plus { display: inline-block; background: var(--ok); color: #fff; border-radius: 99px; padding: 0 6px; margin-left: 4px; font-size: 12px; }
+  .scroll { overflow-x: auto; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th { text-align: left; font: 600 13px var(--head); color: var(--faint); text-transform: uppercase; letter-spacing: .04em; padding: 8px 10px; }
+  td { padding: 11px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+  td:first-child { color: var(--soft); font-size: 14px; }
+  tr.new td { background: var(--ok-tint); } tr.new td:first-child { border-left: 4px solid var(--ok); }
+  .tag { font-size: 11px; font-weight: 700; background: var(--ok); color: #fff; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .down { color: var(--red); font-weight: 700; } .up { color: var(--ok); font-weight: 600; }
+
+  footer { margin-top: 22px; font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  footer button { font-size: 13px; color: var(--soft); text-decoration: underline; }
+  @media (max-width: 420px) { .who { display: none; } .stat b { font-size: 26px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+    </div>
+    <div>
+      <h1>एक बार बोलो</h1>
+      <p>Say it once · every register fills</p>
+    </div>
+    <div class="who"><b>मीना · आंगनवाड़ी केंद्र 12</b>बहराइच</div>
+  </header>
+
+  <div class="stats" aria-label="Today">
+    <div class="stat"><b id="sVisits">0</b><span>आज के विज़िट<br><span class="en">visits today</span></span></div>
+    <div class="stat risk"><b id="sRisk">0</b><span>खतरे में<br><span class="en">at risk</span></span></div>
+    <div class="stat fill"><b id="sFilled">0</b><span>रजिस्टर भरे<br><span class="en">entries auto-filled</span></span></div>
+  </div>
+
+  <section class="card speak" aria-label="Speak a visit">
+    <button id="mic" aria-label="Tap and speak">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <div id="micLabel">बोलो</div>
+    <div class="hint">विज़िट एक बार बोलिए — नाम, वजन, बीपी, गोली <span class="en">· tap and speak in Hindi</span></div>
+
+    <div class="chat" aria-live="polite">
+      <div class="bubble" id="heard"></div>
+      <div class="bubble" id="bot"></div>
+    </div>
+
+    <form id="typed">
+      <input type="text" id="typedText" autocomplete="off" placeholder="या टाइप करें / dictate with Wispr Flow" aria-label="Type or dictate the visit">
+      <button type="submit" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="samples">
+      <div class="label">डेमो वाक्य <span class="en">— tap to try</span></div>
+      <div class="chips" id="samples"></div>
+    </div>
+  </section>
+
+  <section class="card" id="draft" aria-live="polite"></section>
+
+  <section class="card" aria-label="At risk">
+    <div class="label">⚠️ खतरे में <span class="en">at risk now</span></div>
+    <div class="alerts" id="alerts"></div>
+  </section>
+
+  <section class="card" aria-label="Registers">
+    <div class="reghead">
+      <div class="label">📒 रजिस्टर <span class="en">filled automatically</span></div>
+      <span id="filled"></span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="scroll" id="register"></div>
+  </section>
+
+  <footer>
+    <span>No keys, no server — data stays on this phone.</span>
+    <button id="reset">Reset demo data</button>
+  </footer>
+</main>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
